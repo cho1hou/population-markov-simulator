@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Population Markov Simulator</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <h1>Population Markov Simulator</h1>
+        <p>
+            17개 시·도 인구 이동을 마르코프 체인과 출신추적 블록행렬로 분석하는 시뮬레이터
+        </p>
+    </header>
+
+
+    <main class="app-layout">
+
+        <!-- ============================= -->
+        <!-- 왼쪽: 지도 영역 -->
+        <!-- ============================= -->
+
+        <section class="panel map-panel">
+
+            <h2>지역별 인구 변화</h2>
+
+            <div id="map" class="map-area">
+                지도 영역
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- 오른쪽: 조작 및 분석 영역 -->
+        <!-- ============================= -->
+
+        <section class="panel control-panel">
+
+            <div class="control-panel-header">
+                <h2>시뮬레이션 조작</h2>
+
+                <button id="runButton" type="button">
+                    실행
+                </button>
+            </div>
+
+
+            <!-- 지역 선택 -->
+            <div class="control-group">
+                <label for="regionSelect">지역 선택</label>
+
+                <select id="regionSelect"></select>
+            </div>
+
+
+            <!-- 연도 선택 -->
+            <div class="control-group">
+                <label for="yearSlider">연도</label>
+
+                <input
+                    id="yearSlider"
+                    type="range"
+                    min="0"
+                    max="30"
+                    value="0"
+                >
+
+                <span id="yearLabel">2024년</span>
+            </div>
+
+
+            <!-- 결과 출력 -->
+            <div id="output" class="output-area">
+                데이터를 불러오는 중입니다.
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- 아래: 그래프 영역 -->
+        <!-- ============================= -->
+
+        <section class="panel graph-panel">
+
+            <h2>그래프</h2>
+
+            <div id="graph" class="graph-area">
+                그래프 영역
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 
+        중요:
+        matrix.js, transition.js, simulator.js 등을 여기서 따로 불러오지 않는다.
+        main.js가 import로 알아서 가져온다.
+    -->
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+
+</html>
