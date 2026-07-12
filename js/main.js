@@ -260,15 +260,21 @@ function renderBasicSummary(yearIndex = 0) {
 
     const detail = getRegionDetail(summary, regionIndex);
 
+    const nationalTotal = summary.totalPopulation;
+
     output.innerHTML = `
         <section class="summary-card">
             <h2>${BASE_YEAR + summary.year}년 ${regionName}</h2>
 
             <p>
-                <strong>총인구:</strong>
-                ${formatNumber(detail.total)}명
+                <strong>전국 총인구:</strong>
+                ${formatNumber(nationalTotal)}명
             </p>
 
+            <p>
+                <strong>${regionName} 총인구:</strong>
+                ${formatNumber(detail.total)}명
+            </p>
             <p>
                 <strong>정주민:</strong>
                 ${formatNumber(detail.stay)}명
