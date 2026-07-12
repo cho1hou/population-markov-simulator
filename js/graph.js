@@ -552,7 +552,7 @@ function renderOriginCompositionChart(
 
     const margin = {
 
-        left: 10,
+        left: 90,
 
         right: 130,
 
